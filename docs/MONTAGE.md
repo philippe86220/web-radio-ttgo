@@ -93,7 +93,7 @@ La puce supporte mal la chaleur prolongée et l'électricité statique. Soudez *
 
 ![Plaque côté composants](../images/plaque_dessus.jpg)
 
-Le principe retenu : **les modules ne sont jamais soudés directement**. On soude des **barrettes femelles** sur la plaque, et les modules s'y enfichent. Avantages : on peut retirer la T-Display pour la reprogrammer ailleurs, remplacer un module en panne en quelques secondes, et les modules ne voient jamais le fer.
+Le principe retenu : **les modules ne sont jamais soudés directement**. On soude des **barrettes femelles** sur la plaque, et les modules s'y enfichent. Avantages : on peut retirer la T-Display pour la reprogrammer ailleurs, remplacer un module en panne en quelques secondes, et les modules ne voient jamais le fer (sauf pour les barrettes mâles).
 
 Sur la photo :
 
