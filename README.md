@@ -46,7 +46,7 @@ Une radio Internet autonome : une carte **LilyGO TTGO T-Display** (ESP32 + écra
 | 1   | **Module PCM5102A** (DAC I2S)                                               | version avec broches VIN, GND, LCK, DIN, BCK, SCK + jack (noir ou violet) |
 | 1   | **Récepteur IR VS1838B**                                                    | 38 kHz                                                                    |
 | 1   | **Télécommande NEC 21 touches**                                             | pile CR2032                                                               |
-| 1   | **Batterie LiPo 3,7 V** avec circuit de protection                          | ici 3 700 mAh (LP103395) ; une plus petite convient                       |
+| 1   | **Batterie LiPo 3,7 V** avec circuit de protection                          | ici 3 700 mAh (LP103395) ; une plus petite convient mieux                 |
 | 1   | **Câble JST-GH 1,25 mm 2 broches**                                          | fourni avec la T-Display                                                  |
 | 1   | **Interrupteur à glissière** 3 broches                                      | marche / arrêt                                                            |
 | 1   | **Plaque à trous** double face 6 × 8 cm, pas de 2,54 mm                     |                                                                           |
