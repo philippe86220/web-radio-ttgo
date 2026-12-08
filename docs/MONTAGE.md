@@ -1,4 +1,3 @@
-
 # Montage pas à pas
 
 Ce guide explique **comment** assembler la radio et **pourquoi** chaque branchement est fait ainsi. Il se termine par les mesures au multimètre qui permettent de trouver une panne.
@@ -28,11 +27,11 @@ La radio est faite de trois blocs qui « parlent » entre eux :
 
 L'ESP32 et le DAC communiquent par un bus appelé **I2S** (*Inter-IC Sound*), conçu pour transporter du son numérique. Il utilise trois fils :
 
-| Fil                   | Nom sur le module  | Rôle                                                                        |
-| --------------------- | ------------------ | --------------------------------------------------------------------------- |
-| **BCK**               | *Bit Clock*        | le « métronome » : un top à chaque bit transmis                             |
+| Fil | Nom sur le module | Rôle |
+|---|---|---|
+| **BCK** | *Bit Clock* | le « métronome » : un top à chaque bit transmis |
 | **LCK** (ou LRCK, WS) | *Left/Right Clock* | indique si l'échantillon en cours est pour le canal **gauche** ou **droit** |
-| **DIN**               | *Data In*          | les données du son elles-mêmes                                              |
+| **DIN** | *Data In* | les données du son elles-mêmes |
 
 Pour un flux à 48 kHz en stéréo 16 bits, BCK bat à plus d'1,5 million de tops par seconde. C'est pourquoi des fils courts et des soudures propres sont importants.
 
@@ -70,20 +69,42 @@ C'est le composant le plus délicat. Deux choses à vérifier **avant** de le mo
 
 Si le pont est trop petit pour votre fer, reliez la broche SCK à la broche GND du module par un petit fil, côté soudures.
 
-### 4.2. Les quatre ponts de réglage (1 à 4)
+### 4.2. Les broches du module, face et dos
 
-Ils règlent le comportement de la puce. Chacun est soit sur **L** (*Low* = relié à la masse), soit sur **H** (*High* = relié au 3,3 V) :
+| Face (côté composants) | Dos (côté soudures) |
+|---|---|
+| ![Face du module](../images/pcm5102a_face.jpg) | ![Dos du module](../images/pcm5102a_dos.jpg) |
 
-| Pont | Broche de la puce | Réglage voulu | Explication                                           |
-| ---- | ----------------- | ------------- | ----------------------------------------------------- |
-| 1    | FLT               | **L**         | filtre numérique normal                               |
-| 2    | DEMP              | **L**         | pas de désaccentuation (inutile pour la radio)        |
-| 3    | XSMT              | **H**         | **son actif**. Sur L, le module est en muet permanent |
-| 4    | FMT               | **L**         | format I2S standard, celui qu'envoie l'ESP32          |
+La face n'indique que des numéros et des lettres. Le **dos donne les vrais noms**. Voici la correspondance pour la rangée de 9 broches du côté :
 
-Ils sont normalement **déjà bien réglés d'usine**. Vous n'avez rien à brancher sur les broches 1 à 4 : c'est ce que signifient les croix « non connecté » et la note du schéma.
+| Face | Dos | Rôle | À brancher ? |
+|---|---|---|---|
+| 1 | **FLT** | réglage du filtre | non (pont H1L) |
+| 2 | **DEMP** | réglage de la désaccentuation | non (pont H2L) |
+| 3 | **XSMT** | muet / son actif | non (pont H3L) |
+| 4 | **FMT** | réglage du format des données | non (pont H4L) |
+| *(sans repère)* | **A3V3** | 3,3 V analogique **produit par le module** | non : c'est une sortie, ne rien y relier |
+| G | **AGND** | masse audio | seulement pour une sortie audio par fils |
+| R | **ROUT** | sortie audio, canal **droit** | idem |
+| G | **AGND** | masse audio | idem |
+| L | **LOUT** | sortie audio, canal **gauche** | idem |
 
-### 4.3. Soudures rapides
+Les cinq dernières broches donnent les mêmes signaux que le jack. Elles servent si l'on veut câbler la sortie audio directement, sans fiche, par exemple vers un petit amplificateur.
+
+### 4.3. Les quatre ponts de réglage (H1L à H4L)
+
+Ils règlent le comportement de la puce. Au dos du module, chaque pont est un **groupe de trois pastilles** marqué **H•L** (H1L, H2L, H3L, H4L) : la pastille du milieu est reliée à la broche de la puce, et une goutte de soudure la relie soit à la pastille **H** (*High* = 3,3 V), soit à la pastille **L** (*Low* = masse) :
+
+| Pont | Broche de la puce | Réglage voulu | Explication |
+|---|---|---|---|
+| 1 | FLT | **L** | filtre numérique normal |
+| 2 | DEMP | **L** | pas de désaccentuation (inutile pour la radio) |
+| 3 | XSMT | **H** | **son actif**. Sur L, le module est en muet permanent |
+| 4 | FMT | **L** | format I2S standard, celui qu'envoie l'ESP32 |
+
+Ils sont normalement **déjà bien réglés d'usine**. Vous n'avez rien à brancher sur les broches 1 à 4 : c'est ce que signifient les croix « non connecté » et la note du schéma. En cas de doute, la mesure de tension du § 8.2 tranche : environ 3,3 V sur la broche 3, environ 0 V sur les broches 1, 2 et 4.
+
+### 4.4. Soudures rapides
 
 La puce supporte mal la chaleur prolongée et l'électricité statique. Soudez **2 à 3 secondes par broche** au maximum, laissez refroidir entre deux essais, et touchez un objet métallique relié à la terre avant de manipuler le module.
 
@@ -148,25 +169,25 @@ Ces mesures permettent de localiser une panne. Elles ont toutes servi pendant la
 
 ### 8.1. Carte débranchée : continuité (position « ))) » qui bipe)
 
-| Entre…                  | …et               | Doit biper                |
-| ----------------------- | ----------------- | ------------------------- |
-| GPIO 27 de la T-Display | BCK du module     | ✔                         |
-| GPIO 26                 | LCK               | ✔                         |
-| GPIO 25                 | DIN               | ✔                         |
-| GPIO 2                  | OUT du VS1838B    | ✔                         |
-| **SCK du module**       | **GND du module** | ✔                         |
-| 3V3                     | GND               | ✘ (sinon court-circuit !) |
+| Entre… | …et | Doit biper |
+|---|---|---|
+| GPIO 27 de la T-Display | BCK du module | ✔ |
+| GPIO 26 | LCK | ✔ |
+| GPIO 25 | DIN | ✔ |
+| GPIO 2 | OUT du VS1838B | ✔ |
+| **SCK du module** | **GND du module** | ✔ |
+| 3V3 | GND | ✘ (sinon court-circuit !) |
 
 ### 8.2. Carte alimentée : tensions (position V⎓, pointe noire sur GND)
 
-| Point mesuré                           | Valeur attendue             | Si c'est faux                                    |
-| -------------------------------------- | --------------------------- | ------------------------------------------------ |
-| VIN du module                          | ≈ 3,3 V                     | alimentation coupée : soudure, fil, interrupteur |
-| BCK et LCK du module (radio en marche) | ≈ 1,6 V                     | aucun signal : fil coupé, mauvaise broche        |
-| DIN du module                          | entre 0 et 3,3 V, fluctuant | pas de données                                   |
-| Broche 3 (XSMT)                        | ≈ 3,3 V                     | module en muet : pont 3 à basculer sur H         |
-| Broches 1, 2, 4                        | ≈ 0 V                       | mauvais réglage des ponts                        |
-| SCK                                    | 0 V                         | voir § 4.1                                       |
+| Point mesuré | Valeur attendue | Si c'est faux |
+|---|---|---|
+| VIN du module | ≈ 3,3 V | alimentation coupée : soudure, fil, interrupteur |
+| BCK et LCK du module (radio en marche) | ≈ 1,6 V | aucun signal : fil coupé, mauvaise broche |
+| DIN du module | entre 0 et 3,3 V, fluctuant | pas de données |
+| Broche 3 (XSMT) | ≈ 3,3 V | module en muet : pont 3 à basculer sur H |
+| Broches 1, 2, 4 | ≈ 0 V | mauvais réglage des ponts |
+| SCK | 0 V | voir § 4.1 |
 
 *Pourquoi 1,6 V sur une horloge ?* Le multimètre ne peut pas suivre un signal aussi rapide. Il affiche la **moyenne** d'un signal carré qui alterne entre 0 et 3,3 V, soit environ la moitié. Une valeur fixe à 0 V ou à 3,3 V signifie que le signal n'arrive pas.
 
