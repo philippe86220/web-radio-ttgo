@@ -190,6 +190,7 @@ Viennent ensuite les **variables d'état**, la « mémoire de travail » du prog
 ```cpp
 enum Ecran { ECRAN_RADIO, ECRAN_HORLOGE, ECRAN_BATTERIE };
 Ecran ecran = ECRAN_RADIO;   // écran actuellement affiché
+```
 > *(c'est une **machine à états** : chaque valeur de `ecran` est un état, et les touches `⏯` et `Mode` provoquent les transitions)*```
 
 
