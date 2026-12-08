@@ -185,8 +185,8 @@ Preferences prefs;           // la mémoire flash
 
 Chaque bibliothèque fournit un **objet** qu'on crée une fois, puis qu'on utilise avec des appels comme `tft.print(...)` ou `audio.setVolume(...)`.
 
-Viennent ensuite les **variables d'état**, la « mémoire de travail » du programme 
-> *(c'est une **machine à états** : chaque valeur de `ecran` est un état, et les touches `⏯` et `Mode` provoquent les transitions)*:
+Viennent ensuite les **variables d'état**, la « mémoire de travail » du programme :
+> *(c'est une **machine à états** : chaque valeur de `ecran` est un état, et les touches `⏯` et `Mode` provoquent les transitions)*
 
 ```cpp
 enum Ecran { ECRAN_RADIO, ECRAN_HORLOGE, ECRAN_BATTERIE };
