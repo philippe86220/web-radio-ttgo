@@ -154,7 +154,8 @@ Le câblage se fait côté soudures, fil par fil, en suivant le [schéma](../sch
 ```
 
 - Utilisez le **câble JST-GH 1,25 mm fourni** avec la T-Display (il était caché sous la mousse de la boîte).
-- L'interrupteur à 3 broches : la broche du **milieu** est le point commun, relié à la carte ; une broche extérieure va au + de la batterie ; l'autre reste libre. Selon la position du curseur, la batterie est reliée ou non.
+- L'interrupteur à 3 broches : la broche du **milieu** est le point commun, reliée **directement au fil rouge du câble JST** de la carte TTGO (le gros fil rouge sur la photo) ; une broche extérieure va au **+ de la batterie** ; l'autre reste libre. Selon la position du curseur, la batterie est reliée ou non.
+- ⚠️ Le circuit de la batterie doit rester **séparé du 3,3 V** du montage. Le fil qui va de l'interrupteur au connecteur JST ne doit passer par aucun autre point. Le 3,3 V qui alimente le DAC et le récepteur IR vient **uniquement** de la broche 3V3 de la T-Display : c'est son régulateur qui transforme les 3,7 à 4,2 V de la batterie en 3,3 V.
 - **Pourquoi couper le + et pas le − ?** La masse doit rester commune à tout le montage, y compris ce qui est branché dessus (câble USB vers le PC, enceinte sur le jack). Si on coupait le −, le courant pourrait trouver un autre chemin de retour par ces masses, et la radio ne serait pas vraiment éteinte. Règle générale : on coupe l'alimentation, jamais la masse.
 - **Recharge** : la T-Display a un chargeur LiPo intégré. USB-C branché et interrupteur sur marche, elle recharge la batterie tout en faisant fonctionner la radio.
 - Isolez chaque soudure de fil de batterie avec de la **gaine thermorétractable**. Une LiPo en court-circuit peut chauffer dangereusement.
