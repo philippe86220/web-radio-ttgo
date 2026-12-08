@@ -172,7 +172,19 @@ Ces mesures permettent de localiser une panne. Elles ont toutes servi pendant la
 
 ### 8.3. Sortie audio (position V~, alternatif)
 
-Pour cette mesure, téléversez le programme de test [`outils/test_son_PCM5102A`](../outils/test_son_PCM5102A/test_son_PCM5102A.ino), qui envoie un son continu (un « la » à 440 Hz) sans WiFi ni bibliothèque audio. Mesurez entre la broche **L** (ou **R**) et une broche **G** du module : vous devez lire **quelques dizaines à quelques centaines de millivolts**.
+Pour cette mesure, téléversez le programme de test [`outils/test_son_PCM5102A`](../outils/test_son_PCM5102A/test_son_PCM5102A.ino), qui envoie un son continu (un « la » à 440 Hz) sans WiFi ni bibliothèque audio. Mesurez sur les **quatre dernières broches de la rangée du côté**, près du jack (voir le tableau du § 4.2) :
+
+| Face | Dos | Signal |
+|---|---|---|
+| **L** | LOUT | sortie audio, canal **gauche** (*Left*) |
+| **R** | ROUT | sortie audio, canal **droit** (*Right*) |
+| **G** (les deux) | AGND | masse audio (*Ground*), reliées entre elles et au GND du module |
+
+Ne confondez pas avec la broche sans repère juste avant le premier G (**A3V3** au dos) : c'est l'alimentation analogique interne, qui affiche environ 3,3 V en continu et ne doit être reliée à rien.
+
+Multimètre en **V~** (alternatif), pointe **noire sur une broche G**, pointe **rouge sur L**, puis sur **R**. Avec le « la » du programme de test, vous devez lire **quelques dizaines à quelques centaines de millivolts** sur chacune.
+
+Ce sont les mêmes signaux que dans le jack 3,5 mm : la **pointe** de la fiche correspond à **L**, la **bague** à **R** et le **corps** à **G**.
 
 - Tensions de 8.2 correctes mais **0 V en alternatif** : la puce PCM5102A est hors service, il faut remplacer le module.
 - Millivolts présents mais pas de son : le problème est dans le jack, le câble ou l'enceinte.
