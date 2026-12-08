@@ -46,7 +46,7 @@ Une radio Internet autonome : une carte **LilyGO TTGO T-Display** (ESP32 + écra
 | 1   | **Module PCM5102A** (DAC I2S)                                               | version avec broches VIN, GND, LCK, DIN, BCK, SCK + jack (noir ou violet) |
 | 1   | **Récepteur IR VS1838B**                                                    | 38 kHz                                                                    |
 | 1   | **Télécommande NEC 21 touches**                                             | pile CR2032                                                               |
-| 1   | **Batterie LiPo 3,7 V** avec circuit de protection                          | ici 3 700 mAh (LP103395) ; une plus petite convient mieux                 |
+| 1   | **Batterie LiPo 3,7 V** avec circuit de protection                          | ici 3 700 mAh (LP103395) ; une plus petite convient                       |
 | 1   | **Câble JST-GH 1,25 mm 2 broches**                                          | fourni avec la T-Display                                                  |
 | 1   | **Interrupteur à glissière** 3 broches                                      | marche / arrêt                                                            |
 | 1   | **Plaque à trous** double face 6 × 8 cm, pas de 2,54 mm                     |                                                                           |
@@ -87,7 +87,7 @@ Sur le schéma figure la mention :
 
 Voici ce qu'elle veut dire, en clair.
 
-La puce PCM5102A a quatre **broches de réglage**. Chacune se règle en la reliant soit à la masse (**L** = *Low*, niveau bas, 0 V), soit au 3,3 V (**H** = *High*, niveau haut). Sur le module, ces quatre réglages sont faits par **de petits ponts de soudure numérotés 1 à 4**, au dos ou sur le côté de la carte. Il n'y a donc **aucun fil à brancher** dessus, d'où les croix (« non connecté ») sur le schéma.
+La puce PCM5102A a quatre **broches de réglage**. Chacune se règle en la reliant soit à la masse (**L** = *Low*, niveau bas, 0 V), soit au 3,3 V (**H** = *High*, niveau haut). Sur le module, ces quatre réglages sont faits par **de petits ponts de soudure au dos de la carte, marqués H1L, H2L, H3L et H4L**. Les broches correspondantes sont repérées **1 à 4** sur la face et **FLT, DEMP, XSMT, FMT** au dos. Il n'y a donc **aucun fil à brancher** dessus, d'où les croix (« non connecté ») sur le schéma. La correspondance complète des broches, face et dos, est dans [docs/MONTAGE.md](docs/MONTAGE.md#42-les-broches-du-module-face-et-dos).
 
 | Pont | Broche   | Ce qu'elle règle                                          | L (bas)          | H (haut)                | Réglage               |
 | ---- | -------- | --------------------------------------------------------- | ---------------- | ----------------------- | --------------------- |
@@ -272,3 +272,5 @@ Idées d'évolution : défilement des titres trop longs, réveil-matin, réglage
 - [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) de Bodmer : pilote de l'écran.
 - [Arduino-IRremote](https://github.com/Arduino-IRremote/Arduino-IRremote) : réception infrarouge.
 - [radio-browser.info](https://www.radio-browser.info/) : annuaire libre des radios.
+- LilyGO pour la documentation de la T-Display.
+
