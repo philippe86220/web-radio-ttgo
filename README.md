@@ -1,6 +1,7 @@
 [![Arduino](https://img.shields.io/badge/Arduino-008184.svg?logo=arduino)](#)
 ![Arduino IDE 1.8.19](https://img.shields.io/badge/IDE%20Arduino-1.8.19-00878F)
 ![LilyGO TTGO T-Display](https://img.shields.io/badge/LilyGO%20TTGO%20T%20Display-E67E22)
+![PCM5102A](https://img.shields.io/badge/PCM5102A-00878F)
 [![MIT License](https://img.shields.io/badge/MIT%20License-FFFFFF)](#)
 
 # 📻 Web Radio TTGO T-Display
