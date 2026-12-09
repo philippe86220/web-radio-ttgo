@@ -4,7 +4,7 @@ Une radio Internet autonome : une carte **LilyGO TTGO T-Display** (ESP32 + écra
 
 ![Montage final](images/montage_final.jpg)
 
-*Version 1 : février 2022 — Version 2 (remise à jour complète) : décembre 2026.*
+*Version 1 : février 2022 — Version 2 (remise à jour complète) : décembre 2026.*    
 *Ce montage fait partie de mes premiers projets, je le conserve ici pour garder une trace du code et du câblage.*
 
 ---
