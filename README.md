@@ -1,3 +1,8 @@
+[![Arduino](https://img.shields.io/badge/Arduino-008184.svg?logo=arduino)](#)
+![Arduino IDE 1.8.19](https://img.shields.io/badge/IDE%20Arduino-1.8.19-00878F)
+![LilyGO TTGO T-Display](https://img.shields.io/badge/LilyGO%20TTGO%20T-Display-00878F)
+[![MIT License](https://img.shields.io/badge/MIT%20License-FFFFFF)](#)
+
 # 📻 Web Radio TTGO T-Display
 
 Une radio Internet autonome : une carte **LilyGO TTGO T-Display** (ESP32 + écran couleur) reçoit les radios françaises par WiFi, un petit module **PCM5102A** les transforme en son de qualité sur une prise jack, et une **télécommande infrarouge** permet de tout piloter depuis le canapé. Une batterie LiPo la rend portable, et elle se recharge par l'USB-C.
