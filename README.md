@@ -3,7 +3,7 @@
 ![ESP32](https://img.shields.io/badge/ESP32-e7352c.svg?logo=espressif&logoColor=fff)
 ![LilyGO TTGO T-Display](https://img.shields.io/badge/LilyGO%20TTGO%20T%20Display-E67E22)
 ![PCM5102A](https://img.shields.io/badge/PCM5102A-FFFF00)
-[![MIT License](https://img.shields.io/badge/MIT%20License-FFFFFF)](#)
+![MIT License](https://img.shields.io/badge/MIT%20License-FFFFFF)
 
 # 📻 Web Radio TTGO T-Display
 
