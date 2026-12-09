@@ -259,6 +259,8 @@ web-radio-ttgo/
 ├── schema/
 │   └── schema_web_radio.png   ← schéma électrique (EasyEDA)
 ├── images/                    ← photos du montage
+├── variantes/
+│   └── Web_Radio_D32_LCD/     ← variante LOLIN D32 PRO + LCD 2004 (testée)
 └── outils/
     ├── tester_stations.sh     ← vérifie que les flux répondent
     └── test_son_PCM5102A/     ← programme de test du module audio (bip 440 Hz)
