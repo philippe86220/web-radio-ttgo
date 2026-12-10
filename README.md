@@ -261,6 +261,7 @@ web-radio-ttgo/
 ├── images/                    ← photos du montage
 ├── variantes/
 │   └── Web_Radio_D32_LCD/     ← variante LOLIN D32 PRO + LCD 2004 (testée)
+│   └── Web_Radio_D32_TFT/     ← variante LOLIN D32 PRO + TFT 2.4 + batterie (testée)
 └── outils/
     ├── tester_stations.sh     ← vérifie que les flux répondent
     └── test_son_PCM5102A/     ← programme de test du module audio (bip 440 Hz)
